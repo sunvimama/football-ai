@@ -7,8 +7,8 @@ from stable_baselines3 import PPO
 from football_env import FootballEnv
 
 
-PLAYER_MODEL_PATH = "models/football_ai_v19"
-ENEMY_MODEL_PATH = "models/football_ai_v18"
+PLAYER_MODEL_PATH = "models/football_ai_checkpoint_553808_steps"
+ENEMY_MODEL_PATH = "models/football_ai_v19"
 
 
 def get_human_action():
@@ -50,6 +50,18 @@ def main():
         help="sample actions from the policy instead of using the single most likely action"
     )
 
+    parser.add_argument(
+        "--player-model",
+        default=PLAYER_MODEL_PATH,
+        help="model path for the red/player AI"
+    )
+
+    parser.add_argument(
+        "--enemy-model",
+        default=ENEMY_MODEL_PATH,
+        help="model path for the blue/enemy AI"
+    )
+
     args = parser.parse_args()
 
     deterministic = not args.sample
@@ -57,10 +69,10 @@ def main():
     env = FootballEnv(render_mode=True)
     env.enemy_deterministic = deterministic
 
-    model = PPO.load(PLAYER_MODEL_PATH)
+    model = PPO.load(args.player_model)
 
     if args.mode == "ai":
-        enemy_model = PPO.load(ENEMY_MODEL_PATH)
+        enemy_model = PPO.load(args.enemy_model)
         env.enemy_model = enemy_model
 
     obs, _ = env.reset()
@@ -68,6 +80,8 @@ def main():
 
     print("================================")
     print("Football AI Viewer Started")
+    print("Red model:", args.player_model)
+    print("Blue model:", args.enemy_model if args.mode == "ai" else "human")
     print("Mode:", "Blue Human vs Red AI" if args.mode == "human" else "AI vs AI")
     print("Blue controls: arrows/WASD, Space to kick")
     print("================================")

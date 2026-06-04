@@ -16,13 +16,13 @@ env.enemy_deterministic = True
 # --------------------
 
 # FROZEN DEFENDER
-FROZEN_MODEL_PATH = "models/football_ai_v20"
+FROZEN_MODEL_PATH = "models/football_ai_v19"
 
 # CURRENT LEARNING BRAIN
-CURRENT_MODEL_PATH = "models/football_ai_v21"
+CURRENT_MODEL_PATH = "models/football_ai_checkpoint_553808_steps"
 
 # NEW EVOLVED BRAIN
-NEW_MODEL_PATH = "models/football_ai_v22"
+NEW_MODEL_PATH = "models/football_ai_v20"
 
 # --------------------
 # CREATE SAVE FOLDER
@@ -125,7 +125,7 @@ print("================================")
 checkpoint_callback = CheckpointCallback(
     save_freq=50_000,
     save_path="models",
-    name_prefix="football_ai_checkpoint"
+    name_prefix="football_ai_v20_checkpoint"
 )
 
 model.learn(
